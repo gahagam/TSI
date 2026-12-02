@@ -6,6 +6,7 @@
     <title>Создание нового рецепта</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/add.css">
+
 </head>
 
 <body>
@@ -34,7 +35,7 @@
         <p>Заполните форму, чтобы ваш рецепт появился на сайте. Все поля, отмеченные как обязательные, нужно заполнить.
         </p>
 
-        <form action="/submit-recipe" method="POST">
+        <form action="/submit-recipe" method="POST" id="recipe-form" novalidate>
 
             <fieldset>
                 <legend>Основная информация</legend>
@@ -42,24 +43,28 @@
                 <p>
                     <label for="recipe-name">Название блюда (обязательно):</label><br>
                     <input type="text" id="recipe-name" name="recipe_name" placeholder="Например, овощной салат"
-                        required>
+                        required minlength="3" maxlength="50" pattern="[А-Яа-яЁёA-Za-z\s\-]+">
+                    <span class="hint">Только буквы, от 3 до 50 символов</span>
+                    <span class="error" id="err-name"></span>
                 </p>
 
                 <p>
                     <label for="recipe-photo">Фотография блюда:</label><br>
                     <input type="file" id="recipe-photo" name="recipe_photo" accept="image/*">
+                    <span class="hint">JPG, PNG или WEBP. Необязательно</span>
+                    <span class="error"></span>
                 </p>
-
-
             </fieldset>
 
             <fieldset>
                 <legend>Характеристика</legend>
 
                 <p>
-                    <label for="recipe-cal">Калорийность (ккал):</label><br>
+                    <label for="recipe-cal">Калорийность (ккал) (обязательно):</label><br>
                     <input type="number" id="recipe-cal" name="calories" min="1" max="2000" step="1"
-                        placeholder="От 1 до 2000">
+                        placeholder="От 1 до 2000" required>
+                    <span class="hint">Целое число от 1 до 2000</span>
+                    <span class="error" id="err-cal"></span>
                 </p>
 
                 <p>
@@ -70,6 +75,8 @@
                         <option value="main">Второе блюдо</option>
                         <option value="dessert">Десерт</option>
                     </select>
+                    <span class="hint">Выберите категорию из списка</span>
+                    <span class="error"></span>
                 </p>
 
                 <p>
@@ -79,12 +86,16 @@
                         <option value="medium">Средне</option>
                         <option value="hard">Сложно</option>
                     </select>
+                    <span class="hint">Выберите сложность из списка</span>
+                    <span class="error"></span>
                 </p>
 
                 <p>
-                    <label for="recipe-time">Время приготовления (мин):</label><br>
-                    <input type="number" id="recipe-time" name="cook_time" min="5" max="1440" step="5"
-                        placeholder="Например, 30">
+                    <label for="recipe-time">Время приготовления (мин) (обязательно):</label><br>
+                    <input type="number" id="recipe-time" name="cook_time" min="5" max="1440" step="1"
+                        placeholder="Например, 30" required>
+                    <span class="hint">От 5 до 1440 минут</span>
+                    <span class="error" id="err-time"></span>
                 </p>
             </fieldset>
 
@@ -93,11 +104,26 @@
                 <div>
                     <p>
                         <label for="ing-name">Ингредиент (обязательно):</label><br>
-                        <input type="text" id="ing-name" name="ingredient_name" placeholder="Например, Тыква" required>
+                        <input type="text" id="ing-name" name="ingredient_name" placeholder="Например, Тыква" required
+                            minlength="2" maxlength="40" pattern="[А-Яа-яЁёA-Za-z\s\-]+">
+                        <span class="hint">Только буквы, от 2 до 40 символов</span>
+                        <span class="error" id="err-ing"></span>
                     </p>
                     <p>
-                        <label for="ing-qty">Количество:</label><br>
-                        <input type="text" id="ing-qty" name="ingredient_qty" placeholder="Например, 500 гр">
+                        <label for="ing-qty">Количество (обязательно):</label><br>
+                        <input type="number" id="ing-qty" name="ingredient_qty" placeholder="Например, 500" min="1"
+                            max="10000" step="any" required>
+                        <select id="ing-unit" name="ingredient_unit">
+                            <option value="гр" selected>гр</option>
+                            <option value="мл">мл</option>
+                            <option value="кг">кг</option>
+                            <option value="л">л</option>
+                            <option value="шт">шт</option>
+                            <option value="ст.л.">ст.л.</option>
+                            <option value="ч.л.">ч.л.</option>
+                        </select>
+                        <span class="hint">Введите число от 1 до 10000 и выберите единицу</span>
+                        <span class="error" id="err-qty"></span>
                     </p>
                     <p>
                         <button type="button">Добавить ингредиент</button>
@@ -110,8 +136,10 @@
                 <legend>Пошаговое приготовление</legend>
                 <p>
                     <label for="step1">Шаг 1 (обязательно):</label><br>
-                    <textarea id="step1" name="step_1" rows="3" cols="40" placeholder="Что нужно сделать?"
-                        required></textarea>
+                    <textarea id="step1" name="step_1" rows="3" cols="40" placeholder="Что нужно сделать?" required
+                        minlength="20"></textarea>
+                    <span class="hint">Минимум 20 символов</span>
+                    <span class="error" id="err-step"></span>
                 </p>
                 <p>
                     <button type="button">Добавить шаг</button>
@@ -120,7 +148,7 @@
             </fieldset>
 
             <p>
-                <button type="submit" class="btn-send">Отправить рецепт</button>
+                <button type="submit" class="btn-send" id="submit-btn" disabled>Отправить рецепт</button>
                 <button type="reset" class="btn-clear">Очистить форму</button>
             </p>
         </form>
@@ -129,6 +157,8 @@
     <footer>
         <p><a href="index.html">Главная</a> | <a href="catalog.html">Каталог</a> | <a>maria@mail.ru</a></p>
     </footer>
+    
+    <script src="js/validation.js"></script>
 
 </body>
 

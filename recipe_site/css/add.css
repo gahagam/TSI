@@ -1,56 +1,62 @@
 form {
-    max-width: 700px; 
-    margin: 0 auto; /*Отступы сверху/снизу 0, а слева/справа автоматически (центрирование) */
+    max-width: 700px;
+    margin: 0 auto;
+    /*Отступы сверху/снизу 0, а слева/справа автоматически (центрирование) */
 }
 
 /* рамки вокруг полей */
 fieldset {
-    border: 1px solid #ddd; 
+    border: 1px solid #ddd;
     border-radius: 8px;
-    padding: 20px; 
+    padding: 20px;
     margin-bottom: 20px;
     background-color: #fafafa;
 }
 
 /* заголовки групп */
 legend {
-    font-weight: bold; 
-    color: #2c3e50; 
-    padding: 0 10px; /* Отступы по бокам */
-    font-size: 16px; 
+    font-weight: bold;
+    color: #2c3e50;
+    padding: 0 10px;
+    /* Отступы по бокам */
+    font-size: 16px;
 }
 
 /* Делаю все поля ввода широкими и аккуратными */
-input, select, textarea {
+input,
+select,
+textarea {
     width: 100%;
-    padding: 10px; 
-    margin-top: 5px; 
-    margin-bottom: 10px; 
-    border: 1px solid #ccc; 
-    border-radius: 4px; 
-    box-sizing: border-box; 
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
 }
 
 form button {
-    padding: 10px 15px; 
-    border: none; /* рамка браузера */
-    border-radius: 4px; 
-    cursor: pointer; /* курсор мыши*/
-    font-size: 14px; 
+    padding: 10px 15px;
+    border: none;
+    /* рамка браузера */
+    border-radius: 4px;
+    cursor: pointer;
+    /* курсор мыши*/
+    font-size: 14px;
     margin-right: 5px;
     margin-bottom: 10px;
-    background-color: #e9ecef; 
-    color: #333; 
+    background-color: #e9ecef;
+    color: #333;
 }
 
 form button:hover {
-    background-color: #d1d5db; 
+    background-color: #d1d5db;
 }
 
 .btn-send {
-    background-color: #3498db; 
-    color: white; 
-    font-size: 16px; 
+    background-color: #3498db;
+    color: white;
+    font-size: 16px;
 }
 
 .btn-send:hover {
@@ -59,10 +65,68 @@ form button:hover {
 
 .btn-clear {
     background-color: #e74c3c;
-    color: white; 
-    font-size: 16px; 
+    color: white;
+    font-size: 16px;
 }
 
 .btn-clear:hover {
-    background-color: #c0392b; 
+    background-color: #c0392b;
+}
+
+
+.hint {
+    display: block;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.error {
+    display: block;
+    min-height: 20px;
+    font-size: 13px;
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+input.valid,
+select.valid,
+textarea.valid {
+    border-color: #2ecc71;
+    background-color: #f0fff4;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+    border-color: #e74c3c;
+    background-color: #fff5f5;
+}
+
+#submit-btn:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    form {
+        padding: 0 10px;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+}
+
+/* Количество + единица измерения в одну строку */
+#ing-qty {
+    width: 60%;
+    display: inline-block;
+    margin-right: 4%;
+}
+
+#ing-unit {
+    width: 36%;
+    display: inline-block;
 }
