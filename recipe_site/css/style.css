@@ -23,7 +23,8 @@ header {
 
 
 nav ul {
-    list-style-type: none; /* убираю точки у списка */
+    list-style-type: none;
+    /* убираю точки у списка */
     padding: 0;
     margin: 0;
     display: flex;
@@ -33,7 +34,8 @@ nav ul {
 /* Ссылки на сайте */
 a {
     color: #3498db;
-    text-decoration: none; /*  подчеркивание */
+    text-decoration: none;
+    /*  подчеркивание */
 }
 
 a:hover {
@@ -130,17 +132,12 @@ footer {
 }
 
 
-/* Ограничение текста 4 строками (для длинных описаний) */
 .desc {
     display: -webkit-box;
-    /* Включаю режим обрезки */
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
-    /* Текст идет вертикально */
     overflow: hidden;
-    /* все прячу */
     text-overflow: ellipsis;
-    /* ...*/
 }
 
 .btn-back {
@@ -159,11 +156,73 @@ footer {
     background-color: #e9ecef;
 }
 
-
-/* Адаптивная версия для мобильных телефонов */
 @media (max-width: 768px) {
     .card {
         width: 100%;
         margin-right: 0;
     }
+}
+
+
+/* Кнопка Наверх */
+#scroll-top {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #3498db;
+    color: white;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+#scroll-top:hover {
+    background-color: #2980b9;
+}
+
+
+/* фон и фото */
+#recipe-photo.zoomed {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: scale-down !important;
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    box-sizing: border-box;
+    z-index: 9998;
+    cursor: zoom-out;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* закрыть фото */
+#close-photo {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    z-index: 9999;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* крестик тускнеет */
+#close-photo:hover {
+    color: #ccc;
+}
+
+.req {
+    color: #e74c3c;
+    font-weight: bold;
 }

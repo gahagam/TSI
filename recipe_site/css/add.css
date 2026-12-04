@@ -1,7 +1,6 @@
 form {
     max-width: 700px;
     margin: 0 auto;
-    /*Отступы сверху/снизу 0, а слева/справа автоматически (центрирование) */
 }
 
 /* рамки вокруг полей */
@@ -11,6 +10,8 @@ fieldset {
     padding: 20px;
     margin-bottom: 20px;
     background-color: #fafafa;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 /* заголовки групп */
@@ -18,11 +19,10 @@ legend {
     font-weight: bold;
     color: #2c3e50;
     padding: 0 10px;
-    /* Отступы по бокам */
     font-size: 16px;
 }
 
-/* Делаю все поля ввода широкими и аккуратными */
+/* Все поля ввода */
 input,
 select,
 textarea {
@@ -33,15 +33,16 @@ textarea {
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
+    resize: vertical;
+    /* Запрещает тянуть вбок */
 }
 
+/* Кнопки */
 form button {
     padding: 10px 15px;
     border: none;
-    /* рамка браузера */
     border-radius: 4px;
     cursor: pointer;
-    /* курсор мыши*/
     font-size: 14px;
     margin-right: 5px;
     margin-bottom: 10px;
@@ -73,7 +74,7 @@ form button:hover {
     background-color: #c0392b;
 }
 
-
+/* Подсказки и ошибки */
 .hint {
     display: block;
     font-size: 13px;
@@ -89,6 +90,7 @@ form button:hover {
     font-weight: bold;
 }
 
+/* Валидация */
 input.valid,
 select.valid,
 textarea.valid {
@@ -109,6 +111,83 @@ textarea.invalid {
     opacity: 0.7;
 }
 
+/* Поля ингредиентов в одну строку */
+.ing-row {
+    display: flex;
+    gap: 8px;
+}
+
+.ing-row #ing-name {
+    flex: 2;
+}
+
+.ing-row #ing-qty {
+    flex: 1;
+}
+
+.ing-row #ing-unit {
+    flex: 1;
+}
+
+/* Общие стили для обоих списков */
+#ingredients-list,
+#steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+#ingredients-list li,
+#steps-list li {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+#ingredients-list li span,
+#steps-list li span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#ingredients-list li button,
+#steps-list li button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Нумерация шагов */
+#steps-list {
+    counter-reset: step-counter;
+
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#steps-list li {
+    counter-increment: step-counter;
+}
+
+#steps-list li span::before {
+    content: "Шаг " counter(step-counter) ": ";
+    font-weight: bold;
+}
+
 @media (max-width: 600px) {
     form {
         padding: 0 10px;
@@ -117,16 +196,8 @@ textarea.invalid {
     fieldset {
         padding: 12px;
     }
-}
 
-/* Количество + единица измерения в одну строку */
-#ing-qty {
-    width: 60%;
-    display: inline-block;
-    margin-right: 4%;
-}
-
-#ing-unit {
-    width: 36%;
-    display: inline-block;
+    .ing-row {
+        flex-direction: column;
+    }
 }

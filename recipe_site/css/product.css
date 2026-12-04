@@ -1,24 +1,29 @@
 /* фото блюда */
 img {
-    max-width: 100%;          
-    height: auto;             
-    border-radius: 8px;      
-    margin-bottom: 20px;      /* снизу отступ*/
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    /* снизу отступ*/
 }
 
 table {
-    width: 100%;              
-    max-width: 600px;       
-    border-collapse: collapse;/* Убираю двойные рамки между ячейками */
-    margin-bottom: 20px;      /* снизу отступ */
-    background-color: #fff;  
+    width: 100%;
+    max-width: 600px;
+    border-collapse: collapse;
+    /* Убираю двойные рамки между ячейками */
+    margin-bottom: 20px;
+    /* снизу отступ */
+    background-color: #fff;
 }
 
 /* ячейки */
-th, td {
-    padding: 10px;            /* внутр отступы */
-    border: 1px solid #ccc;  
-    text-align: left;         
+th,
+td {
+    padding: 10px;
+    /* внутр отступы */
+    border: 1px solid #ccc;
+    text-align: left;
 }
 
 /* заголовки*/
@@ -27,26 +32,33 @@ th {
 }
 
 .ingredients {
-    max-width: 600px;        
+    max-width: 600px;
     background-color: #f9f9f9;
-    padding: 15px 15px 15px 35px; /* Отступы, слева больше для точек списка */
+    padding: 15px 15px 15px 35px;
+    /* Отступы, слева больше для точек списка */
     border: 1px solid #e9ecef;
-    border-radius: 8px;    
-    margin-bottom: 20px;      /* снизу отступы */
-    box-sizing: border-box;   /* Чтобы padding не увеличивал общую ширину блока */
+    border-radius: 8px;
+    margin-bottom: 20px;
+    /* снизу отступы */
+    box-sizing: border-box;
+    /* Чтобы padding не увеличивал общую ширину блока */
 }
 
 /* добавить избранное*/
 button {
     background-color: #3498db;
-    color: #fff;              
-    border: none;             /* это убирает рамку браузера */
-    padding: 10px 20px;       
-    border-radius: 5px;      
-    cursor: pointer;          /* курсор мыши */
-    font-size: 16px;        
+    color: #fff;
+    border: none;
+    /* это убирает рамку браузера */
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    /* курсор мыши */
+    font-size: 16px;
 }
 
 button:hover {
     background-color: #2980b9;
 }
+
+

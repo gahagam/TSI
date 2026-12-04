@@ -2,10 +2,7 @@
 const fields = [
     { input: 'recipe-name', error: 'err-name', message: 'Введите название от 3 до 50 символов (только буквы)' },
     { input: 'recipe-cal', error: 'err-cal', message: 'Калорийность должна быть целым числом от 1 до 2000' },
-    { input: 'recipe-time', error: 'err-time', message: 'Время должно быть целым числом от 5 до 1440 минут' },
-    { input: 'ing-name', error: 'err-ing', message: 'Введите ингредиент: только буквы, от 2 до 40 символов' },
-    { input: 'ing-qty', error: 'err-qty', message: 'Введите количество от 1 до 10000' },
-    { input: 'step1', error: 'err-step', message: 'Описание шага должно быть не короче 20 символов' }
+    { input: 'recipe-time', error: 'err-time', message: 'Время должно быть целым числом от 5 до 1440 минут' }
 ];
 
 // проверка поля с ошибкой 
@@ -21,7 +18,7 @@ function checkField(item) {
     return isValid;
 }
 
-// Проверка связи сложность + время
+// Проверка связи сложность + времая
 function checkDifficultyTime() {
     const difficulty = document.getElementById('recipe-difficulty');
     const time = document.getElementById('recipe-time');
@@ -42,8 +39,7 @@ function checkDifficultyTime() {
     return !isBad;
 }
 
-
-//  проверка для вкл/выкл кнопку 
+// проверка для вкл/выкл кнопку 
 function isFormValid() {
     let allValid = true;
 
@@ -57,16 +53,44 @@ function isFormValid() {
         allValid = false;
     }
 
+    // есть ли ингредиенты в списке
+    if (document.getElementById('ingredients-list').children.length === 0) {
+        allValid = false;
+    }
+
+    // есть ли шаги в списке
+    if (document.getElementById('steps-list').children.length === 0) {
+        allValid = false;
+    }
+
     return allValid;
 }
 
 // для отправки(getElementById) 
 function checkForm() {
     let allValid = true;
+
     fields.forEach(item => {
         if (!checkField(item)) allValid = false;
     });
+
     if (!checkDifficultyTime()) allValid = false;
+
+    // Проверяем, есть ли ингредиенты
+    if (document.getElementById('ingredients-list').children.length === 0) {
+        document.getElementById('err-add-ing').textContent = 'Добавьте хотя бы один ингредиент';
+        allValid = false;
+    }
+
+    // проверяем, есть ли шаги
+    const stepsError = document.getElementById('err-step-new');
+    if (document.getElementById('steps-list').children.length === 0) {
+        stepsError.textContent = 'Добавьте хотя бы один шаг';
+        allValid = false;
+    } else {
+        stepsError.textContent = '';   // очищаем, если шаги есть
+    }
+
     return allValid;
 }
 
@@ -84,7 +108,6 @@ fields.forEach(item => {
             input.classList.remove('invalid');
             document.getElementById(item.error).textContent = '';
         }
-        // если это время, перепроверяем связь со сложностью
         if (item.input === 'recipe-time') {
             checkDifficultyTime();
         }
@@ -93,7 +116,6 @@ fields.forEach(item => {
 
     input.addEventListener('blur', () => {
         checkField(item);
-        // если это время, перепроверяем связь со сложностью
         if (item.input === 'recipe-time') {
             checkDifficultyTime();
         }
